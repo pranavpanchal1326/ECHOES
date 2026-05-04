@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
-    "dev:demo": "export NODE_ENV=development DEMO_MODE=true && pnpm run build && pnpm run start",
+    "dev": "cross-env NODE_ENV=development pnpm run build && pnpm run start",
+    "dev:demo": "cross-env NODE_ENV=development DEMO_MODE=true pnpm run build && pnpm run start",
     "build": "node ./build.mjs",
-    "start": "node --enable-source-maps ./dist/index.mjs",
+    "start": "node --enable-source-maps --env-file=../../.env ./dist/index.mjs",
     "seed-demo": "tsx ./src/scripts/seed-demo.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

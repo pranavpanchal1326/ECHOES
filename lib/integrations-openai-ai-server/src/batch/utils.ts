@@ -106,19 +106,23 @@ export async function batchProcessWithSSE<T, R>(
 
     try {
       const result = await pRetry(
-        () => processor(item, index),
+        async () => {
+          try {
+            return await processor(item, index);
+          } catch (error) {
+            if (isRateLimitError(error)) {
+              throw error;
+            }
+            throw new AbortError(
+              error instanceof Error ? error : new Error(String(error))
+            );
+          }
+        },
         {
           retries,
           minTimeout,
           maxTimeout,
           factor: 2,
-          onFailedAttempt: (error) => {
-            if (!isRateLimitError(error)) {
-              throw new AbortError(
-                error instanceof Error ? error : new Error(String(error))
-              );
-            }
-          },
         }
       );
       results.push(result);
