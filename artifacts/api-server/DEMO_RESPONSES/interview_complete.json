@@ -1,0 +1,75 @@
+{
+  "chapterCount": 7,
+  "chapters": [
+    {
+      "id": "demo-ch-001",
+      "elderId": "demo-elder-001",
+      "chapterKey": "formative",
+      "title": "The Boy Who Watched His Father Work",
+      "content": "Rajesh understood before he had words for it that dignity is not given — it is built, slowly, with whatever tools you have. His father was a tailor who worked sixteen-hour days not because he had to, but because a thing worth doing was worth doing completely. That lesson was never spoken. It was only demonstrated, every morning, for thirty years.",
+      "sourceQuotes": ["My father never said anything about hard work. He just started before sunrise and stopped after dark. I thought everyone's father did that. I was in my thirties before I realized he was showing me something on purpose."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    },
+    {
+      "id": "demo-ch-002",
+      "elderId": "demo-elder-001",
+      "chapterKey": "adversity",
+      "title": "The Year the Business Failed",
+      "content": "In 1971, Rajesh lost everything he had built in six years — not to bad luck, but to a decision he made in full clarity that turned out to be wrong. What he discovered in the year that followed was that survival is not the same as recovery. Survival is just continuing. Recovery is choosing to understand what happened and not look away from your own part in it.",
+      "sourceQuotes": ["I went bankrupt at 33. I could have blamed the economy — it would have been half true. But I knew I had made the mistake. I sat with that for a whole year before I was ready to try again. That year was the most important of my life."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    },
+    {
+      "id": "demo-ch-003",
+      "elderId": "demo-elder-001",
+      "chapterKey": "beliefs_revised",
+      "title": "What He Got Wrong at Thirty",
+      "content": "Rajesh believed, with the certainty of a man who had never been seriously wrong, that intelligence was the most important thing a person could have. By fifty, he had revised this completely. Intelligence without honesty, he found, was just a faster way to deceive yourself. The smartest people he had known were sometimes the most lost.",
+      "sourceQuotes": ["I was very confident in my intelligence when I was young. I thought it was enough. I have met brilliant people who ruined their lives. I have met ordinary people who built something extraordinary. The difference was not intelligence. It was honesty."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    },
+    {
+      "id": "demo-ch-004",
+      "elderId": "demo-elder-001",
+      "chapterKey": "love",
+      "title": "What Marriage Actually Requires",
+      "content": "Fifty-one years with Priya taught Rajesh that a good marriage is not a feeling — it is a practice, renewed daily, sometimes hourly. The feeling comes and goes. The practice is what remains when the feeling is somewhere else. He had no patience for romantic notions about love. He had only the evidence of a life lived alongside someone who chose to stay.",
+      "sourceQuotes": ["People talk about falling in love like it happens to you. My marriage was not something that happened to me. It was something we chose every day, including the days we did not like each other very much. That is the part nobody tells you."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    },
+    {
+      "id": "demo-ch-005",
+      "elderId": "demo-elder-001",
+      "chapterKey": "money_time",
+      "title": "The Currency He Underestimated",
+      "content": "Rajesh spent his forties building wealth with the conviction that security was what he was building toward. He reached his fifties to discover that the thing he had been spending without accounting — time with his children during their most formative years — was the one currency he could not earn back. The money remained. Those years did not.",
+      "sourceQuotes": ["I provided well for my family. I am proud of that. But my son was seventeen before I realized I had missed something. I thought I was giving him a future. I was. But I forgot that he was a child, right then, while I was working."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    },
+    {
+      "id": "demo-ch-006",
+      "elderId": "demo-elder-001",
+      "chapterKey": "regret",
+      "title": "The Apology He Never Made",
+      "content": "There is one person in Rajesh's life he never apologized to. He knew he should have. He understood the harm he had caused. But by the time he was ready — by the time pride had softened enough — the opportunity had passed in a way that could not be reopened. He carried this into old age not with self-pity but with a specific instruction for anyone who would listen: do not wait.",
+      "sourceQuotes": ["There is someone I should have apologized to. I know exactly what I did. I waited too long and then it was too late in a way I won't explain. If you have something you need to say to someone, say it now. Not when you're ready. Now."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    },
+    {
+      "id": "demo-ch-007",
+      "elderId": "demo-elder-001",
+      "chapterKey": "legacy",
+      "title": "What He Wanted Them to Know",
+      "content": "When Rajesh thought about what he would leave behind, he was not thinking about money or objects or even memories. He was thinking about a way of facing difficulty — a particular posture toward hardship that had served him through every version of his life. The posture was this: do not ask why this is happening to you. Ask what it is asking of you.",
+      "sourceQuotes": ["When your hardest year comes — and it will — do not spend too much time asking why. That question will eat you alive. Ask instead: what does this moment need from me? That question you can answer. That is the one that will get you through."],
+      "createdAt": "2026-05-02T10:30:00.000Z",
+      "updatedAt": "2026-05-02T10:30:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,1239 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: INHERITANCE API — Family wisdom preservation platform
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: families
+    description: Family space management
+  - name: elders
+    description: Elder profiles
+  - name: interview
+    description: Wisdom interview sessions
+  - name: portrait
+    description: Wisdom portraits and chapters
+  - name: ask
+    description: RAG chatbot
+  - name: clips
+    description: Scheduled memory clips
+  - name: vault
+    description: Memory vault media
+  - name: grief
+    description: Grief mode
+  - name: letters
+    description: Letters to the future
+  - name: journal
+    description: Family support journal
+  - name: memory
+    description: Daily memory
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # ── Family ──────────────────────────────────────────────────────────────────
+
+  /families:
+    post:
+      operationId: createFamily
+      tags: [families]
+      summary: Create a new family space
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFamilyBody"
+      responses:
+        "201":
+          description: Family created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Family"
+
+  /families/me:
+    get:
+      operationId: getMyFamily
+      tags: [families]
+      summary: Get the current user's family
+      responses:
+        "200":
+          description: Family
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyWithMembers"
+
+  /families/invite:
+    post:
+      operationId: inviteFamilyMember
+      tags: [families]
+      summary: Send a family invitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InviteMemberBody"
+      responses:
+        "200":
+          description: Invite sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InviteResult"
+
+  /families/join:
+    post:
+      operationId: joinFamily
+      tags: [families]
+      summary: Join a family via invitation token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinFamilyBody"
+      responses:
+        "200":
+          description: Joined (pending confirmation)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyMember"
+
+  /families/members/{memberId}/confirm:
+    post:
+      operationId: confirmFamilyMember
+      tags: [families]
+      summary: Family Admin confirms a pending member
+      parameters:
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Member confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyMember"
+
+  /families/members/{memberId}:
+    delete:
+      operationId: removeFamilyMember
+      tags: [families]
+      summary: Remove a family member
+      parameters:
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Member removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /families/stats:
+    get:
+      operationId: getFamilyStats
+      tags: [families]
+      summary: Get family dashboard stats
+      responses:
+        "200":
+          description: Family stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FamilyStats"
+
+  # ── Auth / Users ─────────────────────────────────────────────────────────────
+
+  /auth/register:
+    post:
+      operationId: registerUser
+      tags: [families]
+      summary: Register a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterUserBody"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/login:
+    post:
+      operationId: loginUser
+      tags: [families]
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Login success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/logout:
+    post:
+      operationId: logoutUser
+      tags: [families]
+      summary: Logout current user
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [families]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # ── Elders ───────────────────────────────────────────────────────────────────
+
+  /elders:
+    get:
+      operationId: listElders
+      tags: [elders]
+      summary: List all elders in the family
+      responses:
+        "200":
+          description: List of elders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Elder"
+    post:
+      operationId: createElder
+      tags: [elders]
+      summary: Add a new elder to the family
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateElderBody"
+      responses:
+        "201":
+          description: Elder created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Elder"
+
+  /elders/{elderId}:
+    get:
+      operationId: getElder
+      tags: [elders]
+      summary: Get an elder by ID
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Elder
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Elder"
+    patch:
+      operationId: updateElder
+      tags: [elders]
+      summary: Update an elder profile
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateElderBody"
+      responses:
+        "200":
+          description: Updated elder
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Elder"
+
+  # ── Interview ─────────────────────────────────────────────────────────────────
+
+  /interview/start:
+    post:
+      operationId: startInterview
+      tags: [interview]
+      summary: Begin a wisdom interview session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartInterviewBody"
+      responses:
+        "201":
+          description: Session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewSession"
+
+  /interview/respond:
+    post:
+      operationId: respondToInterview
+      tags: [interview]
+      summary: Submit a response and get the next question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InterviewRespondBody"
+      responses:
+        "200":
+          description: Next question
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InterviewResponse"
+
+  /interview/complete:
+    post:
+      operationId: completeInterview
+      tags: [interview]
+      summary: Complete a session and build the wisdom portrait
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompleteInterviewBody"
+      responses:
+        "200":
+          description: Portrait built
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompleteInterviewResult"
+
+  /interview/sessions/{elderId}:
+    get:
+      operationId: getInterviewSessions
+      tags: [interview]
+      summary: Get all interview sessions for an elder
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InterviewSession"
+
+  # ── Portrait ──────────────────────────────────────────────────────────────────
+
+  /portrait/{elderId}:
+    get:
+      operationId: getPortrait
+      tags: [portrait]
+      summary: Get the wisdom portrait for an elder
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Portrait with chapters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Portrait"
+
+  /portrait/{elderId}/chapters:
+    get:
+      operationId: getPortraitChapters
+      tags: [portrait]
+      summary: Get all chapters for an elder's portrait
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Portrait chapters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PortraitChapter"
+
+  # ── Ask (RAG Chatbot) ─────────────────────────────────────────────────────────
+
+  /ask:
+    post:
+      operationId: askElder
+      tags: [ask]
+      summary: Ask the elder's wisdom portrait a question (RAG chatbot)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskBody"
+      responses:
+        "200":
+          description: Answer from the portrait
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskResponse"
+
+  /ask/history/{elderId}:
+    get:
+      operationId: getAskHistory
+      tags: [ask]
+      summary: Get chatbot conversation history for an elder
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chatbot history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatbotLog"
+
+  # ── Memory Clips ──────────────────────────────────────────────────────────────
+
+  /clips:
+    post:
+      operationId: createClip
+      tags: [clips]
+      summary: Create and schedule a memory clip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateClipBody"
+      responses:
+        "201":
+          description: Clip created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryClip"
+
+  /clips/{elderId}:
+    get:
+      operationId: listClips
+      tags: [clips]
+      summary: List memory clips for an elder
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Clips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MemoryClip"
+
+  /clips/{clipId}/release:
+    post:
+      operationId: releaseClip
+      tags: [clips]
+      summary: Family Admin manually releases a scheduled clip
+      parameters:
+        - name: clipId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Clip released
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryClip"
+
+  # ── Vault ──────────────────────────────────────────────────────────────────────
+
+  /vault/{elderId}:
+    get:
+      operationId: listVaultMedia
+      tags: [vault]
+      summary: List vault media for an elder
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Vault media
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VaultMedia"
+    post:
+      operationId: addVaultMedia
+      tags: [vault]
+      summary: Add media to the vault
+      parameters:
+        - name: elderId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddVaultMediaBody"
+      responses:
+        "201":
+          description: Media added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VaultMedia"
+
+  # ── Grief ──────────────────────────────────────────────────────────────────────
+
+  /grief:
+    post:
+      operationId: activateGriefMode
+      tags: [grief]
+      summary: Mark an elder as passed and activate grief mode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GriefModeBody"
+      responses:
+        "200":
+          description: Grief mode activated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Elder"
+
+  # ── Letters to Future ──────────────────────────────────────────────────────────
+
+  /letters:
+    get:
+      operationId: listLetters
+      tags: [letters]
+      summary: List letters to the future for the family
+      responses:
+        "200":
+          description: Letters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LetterToFuture"
+    post:
+      operationId: createLetter
+      tags: [letters]
+      summary: Create a time-locked letter to the future
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLetterBody"
+      responses:
+        "201":
+          description: Letter created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LetterToFuture"
+
+  /letters/{letterId}/open:
+    post:
+      operationId: openLetter
+      tags: [letters]
+      summary: Open a letter (if open_date has passed)
+      parameters:
+        - name: letterId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Letter content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LetterToFuture"
+
+  # ── Family Journal ─────────────────────────────────────────────────────────────
+
+  /journal:
+    get:
+      operationId: listJournalEntries
+      tags: [journal]
+      summary: List family journal entries
+      responses:
+        "200":
+          description: Journal entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JournalEntry"
+    post:
+      operationId: addJournalEntry
+      tags: [journal]
+      summary: Add a journal entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddJournalEntryBody"
+      responses:
+        "201":
+          description: Entry added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JournalEntry"
+
+  # ── Daily Memory ───────────────────────────────────────────────────────────────
+
+  /memory/daily:
+    get:
+      operationId: getDailyMemory
+      tags: [memory]
+      summary: Get today's daily memory quote
+      responses:
+        "200":
+          description: Daily memory
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DailyMemory"
+
+# ── Schemas ─────────────────────────────────────────────────────────────────────
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    SuccessResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+
+    User:
+      type: object
+      required: [id, email, createdAt]
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        name:
+          type: ["string", "null"]
+        familyId:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [user]
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+
+    RegisterUserBody:
+      type: object
+      required: [email, password, name]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        name:
+          type: string
+
+    LoginBody:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    Family:
+      type: object
+      required: [id, name, adminUserId, createdAt]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        adminUserId:
+          type: string
+        inviteCode:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    FamilyMember:
+      type: object
+      required: [id, familyId, userId, role, confirmed, joinedAt]
+      properties:
+        id:
+          type: string
+        familyId:
+          type: string
+        userId:
+          type: string
+        role:
+          type: string
+        confirmed:
+          type: boolean
+        joinedAt:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+
+    FamilyWithMembers:
+      type: object
+      required: [id, name, adminUserId, createdAt, members]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        adminUserId:
+          type: string
+        createdAt:
+          type: string
+        members:
+          type: array
+          items:
+            $ref: "#/components/schemas/FamilyMember"
+
+    FamilyStats:
+      type: object
+      required: [elderCount, sessionCount, chapterCount, clipCount, memberCount, memorialCount]
+      properties:
+        elderCount:
+          type: integer
+        sessionCount:
+          type: integer
+        chapterCount:
+          type: integer
+        clipCount:
+          type: integer
+        memberCount:
+          type: integer
+        memorialCount:
+          type: integer
+
+    CreateFamilyBody:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+
+    InviteMemberBody:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+
+    InviteResult:
+      type: object
+      required: [success, inviteToken]
+      properties:
+        success:
+          type: boolean
+        inviteToken:
+          type: string
+        inviteLink:
+          type: string
+
+    JoinFamilyBody:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+
+    Elder:
+      type: object
+      required: [id, familyId, name, isMemorial, createdAt]
+      properties:
+        id:
+          type: string
+        familyId:
+          type: string
+        name:
+          type: string
+        birthYear:
+          type: ["integer", "null"]
+        passingYear:
+          type: ["integer", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        isMemorial:
+          type: boolean
+        styleProfile:
+          type: ["object", "null"]
+        chapterCount:
+          type: ["integer", "null"]
+        sessionCount:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    CreateElderBody:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        birthYear:
+          type: ["integer", "null"]
+        photoUrl:
+          type: ["string", "null"]
+        isMemorial:
+          type: boolean
+        passingYear:
+          type: ["integer", "null"]
+
+    UpdateElderBody:
+      type: object
+      properties:
+        name:
+          type: string
+        birthYear:
+          type: ["integer", "null"]
+        photoUrl:
+          type: ["string", "null"]
+
+    InterviewSession:
+      type: object
+      required: [id, elderId, conductorUserId, startedAt, status, questionCount]
+      properties:
+        id:
+          type: string
+        elderId:
+          type: string
+        conductorUserId:
+          type: string
+        startedAt:
+          type: string
+        completedAt:
+          type: ["string", "null"]
+        transcript:
+          type: ["string", "null"]
+        status:
+          type: string
+        questionCount:
+          type: integer
+        currentQuestion:
+          type: ["string", "null"]
+
+    StartInterviewBody:
+      type: object
+      required: [elderId]
+      properties:
+        elderId:
+          type: string
+
+    InterviewRespondBody:
+      type: object
+      required: [sessionId, responseText]
+      properties:
+        sessionId:
+          type: string
+        responseText:
+          type: string
+
+    InterviewResponse:
+      type: object
+      required: [nextQuestion, sessionStatus, questionCount]
+      properties:
+        nextQuestion:
+          type: ["string", "null"]
+        followUp:
+          type: ["string", "null"]
+        sessionStatus:
+          type: string
+        questionCount:
+          type: integer
+
+    CompleteInterviewBody:
+      type: object
+      required: [sessionId]
+      properties:
+        sessionId:
+          type: string
+
+    CompleteInterviewResult:
+      type: object
+      required: [chapterCount, chapters]
+      properties:
+        chapterCount:
+          type: integer
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/PortraitChapter"
+
+    PortraitChapter:
+      type: object
+      required: [id, elderId, chapterKey, title, content, createdAt]
+      properties:
+        id:
+          type: string
+        elderId:
+          type: string
+        chapterKey:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        sourceQuotes:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    Portrait:
+      type: object
+      required: [elder, chapters, chapterCount]
+      properties:
+        elder:
+          $ref: "#/components/schemas/Elder"
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/PortraitChapter"
+        chapterCount:
+          type: integer
+
+    AskBody:
+      type: object
+      required: [elderId, question]
+      properties:
+        elderId:
+          type: string
+        question:
+          type: string
+
+    AskResponse:
+      type: object
+      required: [answer, sourceQuotes, hadFallback]
+      properties:
+        answer:
+          type: string
+        sourceQuotes:
+          type: array
+          items:
+            type: string
+        hadFallback:
+          type: boolean
+        chapterTitle:
+          type: ["string", "null"]
+
+    ChatbotLog:
+      type: object
+      required: [id, elderId, question, answer, hadFallback, askedAt]
+      properties:
+        id:
+          type: string
+        elderId:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+        sourceQuotes:
+          type: array
+          items:
+            type: string
+        hadFallback:
+          type: boolean
+        askedAt:
+          type: string
+
+    MemoryClip:
+      type: object
+      required: [id, elderId, createdBy, title, clipType, released, createdAt]
+      properties:
+        id:
+          type: string
+        elderId:
+          type: string
+        createdBy:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        clipType:
+          type: string
+        mediaUrl:
+          type: ["string", "null"]
+        content:
+          type: ["string", "null"]
+        releaseDate:
+          type: ["string", "null"]
+        releaseCondition:
+          type: string
+        released:
+          type: boolean
+        releasedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    CreateClipBody:
+      type: object
+      required: [elderId, title, clipType]
+      properties:
+        elderId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        clipType:
+          type: string
+        mediaUrl:
+          type: ["string", "null"]
+        content:
+          type: ["string", "null"]
+        releaseDate:
+          type: ["string", "null"]
+        releaseCondition:
+          type: string
+
+    VaultMedia:
+      type: object
+      required: [id, elderId, uploadedBy, mediaUrl, mediaType, uploadedAt]
+      properties:
+        id:
+          type: string
+        elderId:
+          type: string
+        uploadedBy:
+          type: string
+        mediaUrl:
+          type: string
+        mediaType:
+          type: string
+        caption:
+          type: ["string", "null"]
+        takenAt:
+          type: ["string", "null"]
+        uploadedAt:
+          type: string
+
+    AddVaultMediaBody:
+      type: object
+      required: [mediaType]
+      properties:
+        mediaUrl:
+          type: ["string", "null"]
+        mediaType:
+          type: string
+        caption:
+          type: ["string", "null"]
+        takenAt:
+          type: ["string", "null"]
+
+    GriefModeBody:
+      type: object
+      required: [elderId, passingYear]
+      properties:
+        elderId:
+          type: string
+        passingYear:
+          type: integer
+
+    LetterToFuture:
+      type: object
+      required: [id, authorUserId, familyId, openDate, opened, createdAt]
+      properties:
+        id:
+          type: string
+        authorUserId:
+          type: string
+        familyId:
+          type: string
+        content:
+          type: ["string", "null"]
+        mediaUrl:
+          type: ["string", "null"]
+        openDate:
+          type: string
+        opened:
+          type: boolean
+        createdAt:
+          type: string
+        authorName:
+          type: ["string", "null"]
+
+    CreateLetterBody:
+      type: object
+      required: [content, openDate]
+      properties:
+        content:
+          type: string
+        openDate:
+          type: string
+        mediaUrl:
+          type: ["string", "null"]
+
+    JournalEntry:
+      type: object
+      required: [id, familyId, authorUserId, content, createdAt]
+      properties:
+        id:
+          type: string
+        familyId:
+          type: string
+        authorUserId:
+          type: string
+        content:
+          type: string
+        createdAt:
+          type: string
+        authorName:
+          type: ["string", "null"]
+
+    AddJournalEntryBody:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+
+    DailyMemory:
+      type: object
+      required: [elderName, quote, chapterKey, chapterTitle]
+      properties:
+        elderName:
+          type: string
+        elderId:
+          type: string
+        quote:
+          type: string
+        chapterKey:
+          type: string
+        chapterTitle:
+          type: string
+        photoUrl:
+          type: ["string", "null"]
